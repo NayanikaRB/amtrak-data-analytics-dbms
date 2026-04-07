@@ -1,0 +1,72 @@
+USE BUDT703_Project_0507_12
+CREATE TABLE State_T
+(
+stateID CHAR(2) NOT NULL,
+stateName VARCHAR(30) NOT NULL,
+CONSTRAINT pk_State_stateID PRIMARY KEY (stateID)
+
+)
+
+CREATE TABLE Station_T (
+stationCode CHAR(3) NOT NULL,
+stationCity VARCHAR(30) NOT NULL,
+stateID CHAR(2) NOT NULL,
+CONSTRAINT pk_Station_stationCode PRIMARY KEY (stationCode),
+CONSTRAINT fk_Station_stateID FOREIGN KEY (stateID)
+REFERENCES State_T (stateID)
+ON DELETE CASCADE ON UPDATE CASCADE )
+CREATE TABLE Route_T
+(
+routeID CHAR(7) NOT NULL,
+routeType VARCHAR(18) NOT NULL,
+routeName VARCHAR(31) NOT NULL,
+routeFiscalYear CHAR(4) NOT NULL,
+routeOTP DECIMAL(4,3) NOT NULL,
+CONSTRAINT pk_Route_routeID PRIMARY KEY (routeID)
+
+)
+
+CREATE TABLE Ridership_T
+(
+ridershipID CHAR(6) NOT NULL,
+ridershipFiscalYear CHAR(4) NOT NULL,
+ridershipAmount INT NOT NULL,
+stateID CHAR(2) NOT NULL,
+CONSTRAINT pk_Ridership_ridershipID PRIMARY KEY (ridershipID),
+CONSTRAINT fk_Ridership_stateID FOREIGN KEY (stateID)
+REFERENCES State_T (stateID)
+ON DELETE CASCADE ON UPDATE CASCADE )
+CREATE TABLE AverageGuestRewards_T (
+agrID CHAR(6) NOT NULL,
+agrFiscalYear CHAR(4) NOT NULL,
+agrAmount INT NOT NULL,
+stateID CHAR(2) NOT NULL,
+CONSTRAINT pk_AverageGuestRewards_agrID PRIMARY KEY (agrID),
+CONSTRAINT fk_AverageGuestRewards_stateID FOREIGN KEY (stateID)
+REFERENCES State_T (stateID)
+ON DELETE NO ACTION ON UPDATE CASCADE
+)
+CREATE TABLE Employment_T
+(
+employmentID CHAR(6) NOT NULL,
+employmentFiscalYear CHAR(4) NOT NULL,
+employmentAmount INT NOT NULL,
+employmentCost DECIMAL(11,2) NOT NULL,
+stateID CHAR(2) NOT NULL,
+CONSTRAINT pk_Employment_employmentID PRIMARY KEY (employmentID),
+CONSTRAINT fk_Employment_stateID FOREIGN KEY (stateID)
+REFERENCES State_T (stateID)
+ON DELETE NO ACTION ON UPDATE CASCADE
+)
+CREATE TABLE Travel_T
+(
+stateID CHAR(2) NOT NULL,
+routeID CHAR(7) NOT NULL,
+CONSTRAINT pk_Travel_stateID_routeID PRIMARY KEY (stateID, routeID),
+
+CONSTRAINT fk_Travel_stateID FOREIGN KEY (stateID)
+REFERENCES State_T (stateID)
+ON DELETE CASCADE ON UPDATE CASCADE,
+CONSTRAINT fk_Travel_routeID FOREIGN KEY (routeID)
+REFERENCES Route_T (routeID)
+ON DELETE CASCADE ON UPDATE CASCADE )
